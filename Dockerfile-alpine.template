@@ -11,13 +11,15 @@ RUN set -eux; \
 	;
 
 # Install the PHP extensions we need
-RUN set -eux; \
+RUN --mount=type=bind,from=ghcr.io/php/pie:bin,source=/pie,target=/usr/local/bin/pie \
+	set -eux; \
 	\
 	apk add --no-cache --virtual .build-deps \
 		$PHPIZE_DEPS \
 		icu-dev \
 		lua5.1-dev \
 		oniguruma-dev \
+		unzip \
 	; \
 	\
 	docker-php-ext-install -j "$(nproc)" \
@@ -28,13 +30,16 @@ RUN set -eux; \
 		opcache \
 	; \
 	\
-	pecl install APCu-%%APCU_VERSION%%; \
-	pecl install LuaSandbox-%%LUASANDBOX_VERSION%%; \
+	\
+	# Use PIE to install an extension...
+	pie install --no-cache \
+		apcu/apcu:%%APCU_VERSION%% \
+		wikimedia/luasandbox:%%LUASANDBOX_VERSION%%; \
+	\
 	docker-php-ext-enable \
 		apcu \
 		luasandbox \
 	; \
-	rm -r /tmp/pear; \
 	\
 	runDeps="$( \
 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local/lib/php/extensions \

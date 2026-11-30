@@ -14,7 +14,9 @@ RUN set -eux; \
 	rm -rf /var/lib/apt/lists/*
 
 # Install the PHP extensions we need
-RUN set -eux; \
+RUN --mount=type=bind,from=ghcr.io/php/pie:bin,source=/pie,target=/usr/local/bin/pie \
+	export DEBIAN_FRONTEND="noninteractive"; \
+	set -eux; \
 	\
 	savedAptMark="$(apt-mark showmanual)"; \
 	\
@@ -23,6 +25,8 @@ RUN set -eux; \
 		libicu-dev \
 		libonig-dev \
 		liblua5.1-0-dev \
+		libtool \
+		unzip \
 	; \
 	\
 	docker-php-ext-install -j "$(nproc)" \
@@ -33,13 +37,15 @@ RUN set -eux; \
 		opcache \
 	; \
 	\
-	pecl install APCu-5.1.28; \
-	pecl install LuaSandbox-4.1.2; \
+	# Use PIE to install an extension...
+	pie install --no-cache \
+		apcu/apcu:5.1.28 \
+		wikimedia/luasandbox:4.1.4; \
+	\
 	docker-php-ext-enable \
 		apcu \
 		luasandbox \
 	; \
-	rm -r /tmp/pear; \
 	\
 	# reset apt-mark's "manual" list so that "purge --auto-remove" will remove all build dependencies
 	apt-mark auto '.*' > /dev/null; \
