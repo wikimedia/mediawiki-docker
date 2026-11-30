@@ -88,12 +88,24 @@ RUN set -eux; \
 	export GNUPGHOME="$(mktemp -d)"; \
 	# gpg key from https://www.mediawiki.org/keys/keys.txt
 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys \
+		# Tim Starling
 		D7D6767D135A514BEB86E9BA75682B08E8A3FEC4 \
+		# Brooke Vibber
 		441276E9CCD15F44F6D97D18C119E1A64D70938E \
+		# Tim Starling
 		F7F780D82EBFB8A56556E7EE82403E59F9F8CD79 \
+		# Sam Reed
 		1D98867E82982C8FE0ABC25F9B69B3109D3BB7B0 \
+		# Atieno Njira
 		E059C034E7A430583C252F4AA8F734246D73B586 \
+		# Bartosz Dziewoński
+		28F0A2111D0356C957F216D37633A61EAF85FFF4 \
+		# Yiannis Giannelos
 		7759DE19A22260232F251342FC4D45E75D14112B \
+		# Ariel T. Glenn
+		F64EBF5F20996AB514F198A873F146FECF9D333C \
+		# Otto Šleger
+		8BDE2BFEFA6A7C45C3DE3938752BB44798547827 \
 	; \
 	gpg --batch --verify mediawiki.tar.gz.sig mediawiki.tar.gz; \
 	tar -x --strip-components=1 -f mediawiki.tar.gz; \
