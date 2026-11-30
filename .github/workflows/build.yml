@@ -14,7 +14,7 @@ jobs:
     outputs:
       versions: ${{ steps.versions.outputs.versions }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Get current versions
         id: versions
         run: |
@@ -31,5 +31,5 @@ jobs:
         type: [apache, fpm, fpm-alpine]
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - run: docker build ./${{ matrix.version }}/${{ matrix.type }}
