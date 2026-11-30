@@ -10,7 +10,7 @@ PHP_VERSIONS = {
     "default": "8.3",
 }
 APCU_VERSION = "5.1.28"
-LUASANDBOX_VERSION = "4.1.2"
+LUASANDBOX_VERSION = "4.1.4"
 VARIANTS = ["apache", "fpm", "fpm-alpine"]
 ROOT_DIR = Path(__file__).parent
 
