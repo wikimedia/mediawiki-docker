@@ -15,7 +15,7 @@ jobs:
       - name: Install dependencies
         run: |
           apt-get update && apt-get install --yes --no-install-recommends python3 git gh ca-certificates
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Run update
         run: |
           # without re-setting the safe.directory config options all git
