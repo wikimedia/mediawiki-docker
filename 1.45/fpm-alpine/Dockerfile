@@ -29,7 +29,7 @@ RUN set -eux; \
 	; \
 	\
 	pecl install APCu-5.1.28; \
-	pecl install LuaSandbox-4.1.2; \
+	pecl install LuaSandbox-4.1.4; \
 	docker-php-ext-enable \
 		apcu \
 		luasandbox \
