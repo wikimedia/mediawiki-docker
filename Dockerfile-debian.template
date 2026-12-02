@@ -14,9 +14,8 @@ RUN set -eux; \
 	rm -rf /var/lib/apt/lists/*
 
 # Install the PHP extensions we need
-RUN --mount=type=bind,from=ghcr.io/php/pie:bin,source=/pie,target=/usr/local/bin/pie \
+RUN set -eux; \
 	export DEBIAN_FRONTEND="noninteractive"; \
-	set -eux; \
 	\
 	savedAptMark="$(apt-mark showmanual)"; \
 	\
@@ -37,11 +36,12 @@ RUN --mount=type=bind,from=ghcr.io/php/pie:bin,source=/pie,target=/usr/local/bin
 		opcache \
 	; \
 	\
-	# Use PIE to install an extension...
-	pie install --no-cache \
+	curl -fsSL https://github.com/php/pie/releases/latest/download/pie.phar -o /tmp/pie.phar; \
+	\
+	php /tmp/pie.phar install --no-cache \
 		apcu/apcu:%%APCU_VERSION%% \
 		wikimedia/luasandbox:%%LUASANDBOX_VERSION%%; \
-	\
+	rm -f /tmp/pie.phar; \
 	docker-php-ext-enable \
 		apcu \
 		luasandbox \
