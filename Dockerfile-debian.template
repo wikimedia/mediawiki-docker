@@ -36,7 +36,8 @@ RUN set -eux; \
 		opcache \
 	; \
 	\
-	curl -fsSL https://github.com/php/pie/releases/latest/download/pie.phar -o /tmp/pie.phar; \
+	curl -fsSL https://github.com/php/pie/releases/download/1.6.1/pie.phar -o /tmp/pie.phar; \
+	echo 'e99400532e25cd3b65cb7b6688df93c9296a689f01bb0a4471869a3cbbac83ba /tmp/pie.phar' | sha256sum -c -; \
 	\
 	php /tmp/pie.phar install --no-cache \
 		apcu/apcu:%%APCU_VERSION%% \
