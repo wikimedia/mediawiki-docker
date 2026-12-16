@@ -79,7 +79,7 @@ RUN set -eux; \
 
 # Version
 ENV MEDIAWIKI_MAJOR_VERSION=1.46
-ENV MEDIAWIKI_VERSION=1.46.4
+ENV MEDIAWIKI_VERSION=1.46.5
 
 # MediaWiki setup
 RUN set -eux; \
