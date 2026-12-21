@@ -33,7 +33,7 @@ RUN set -eux; \
 	echo 'e99400532e25cd3b65cb7b6688df93c9296a689f01bb0a4471869a3cbbac83ba /tmp/pie.phar' | sha256sum -c -; \
         \
         php /tmp/pie.phar install --no-cache \
-                apcu/apcu:5.1.28 \
+                apcu/apcu:5.2.0 \
                 wikimedia/luasandbox:4.1.4; \
         rm -f /tmp/pie.phar; \
 	docker-php-ext-enable \

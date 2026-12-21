@@ -9,7 +9,7 @@ from pathlib import Path
 PHP_VERSIONS = {
     "default": "8.3",
 }
-APCU_VERSION = "5.1.28"
+APCU_VERSION = "5.2.0"
 LUASANDBOX_VERSION = "4.1.4"
 VARIANTS = ["apache", "fpm", "fpm-alpine"]
 ROOT_DIR = Path(__file__).parent
